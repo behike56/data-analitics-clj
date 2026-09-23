@@ -5,14 +5,22 @@
 (deftest chart-pages-test
   (testing "トップページから全グラフへのリンクを定義する"
     (is (= 5 (count sut/chart-pages)))
-    (is (= #{".clay.html"
-             "product_quantity_bar_chart.html/.clay.html"
-             "weekday_avg_quantity_bar_chart.html/.clay.html"
-             "quantity-sold-histogram.html/.clay.html"
-             "sales-amount-histogram.html/.clay.html"}
+    (is (= #{"charts/sales-by-category/.clay.html"
+             "charts/product-quantity/.clay.html"
+             "charts/weekday-average/.clay.html"
+             "charts/quantity-histogram/.clay.html"
+             "charts/sales-amount-histogram/.clay.html"}
            (set (map :href sut/chart-pages)))))
+  (testing "各グラフを生成物専用ディレクトリへ出力する"
+    (is (= #{"target/visualization-site/charts/sales-by-category"
+             "target/visualization-site/charts/product-quantity"
+             "target/visualization-site/charts/weekday-average"
+             "target/visualization-site/charts/quantity-histogram"
+             "target/visualization-site/charts/sales-amount-histogram"}
+           (set (map :output-path sut/chart-pages)))))
   (testing "各グラフページにトップページへのリンクを定義する"
-    (is (every? :home-href sut/chart-pages))))
+    (is (every? #(= "../../index.html" (:home-href %))
+                sut/chart-pages))))
 
 (deftest page-by-id-test
   (testing "ページIDに対応するページ定義を返す"

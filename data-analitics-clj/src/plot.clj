@@ -37,6 +37,6 @@
 
 (defn -main
   [& _args]
-  (println "Rendering docs/.clay.html with Clay...")
+  (println "Rendering target/visualization-site with Clay...")
   (page/render-chart! sales-by-category-chart
                       (page/page-by-id :sales-by-category)))

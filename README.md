@@ -74,7 +74,9 @@ clojure -M -m statistics.core
 ClayとVega-Liteでトップページと各グラフページを生成します。
 
 ```bash
-clojure -M:plot
+make run
 ```
 
-生成後、`docs/index.html`をブラウザで開くと、グラフ一覧から各ページへ移動できます。各グラフページの「グラフ一覧へ戻る」リンクでトップページへ戻れます。
+生成後、`target/visualization-site/index.html`をブラウザで開くと、グラフ一覧から各ページへ移動できます。各グラフページの「グラフ一覧へ戻る」リンクでトップページへ戻れます。
+
+`target/visualization-site/`は自動生成されるビルド成果物です。手書きの知識ドキュメントは`docs/data_science_bok/`で管理します。

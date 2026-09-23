@@ -3,37 +3,40 @@
             [scicloj.clay.v2.api :as clay]
             [scicloj.kindly.v4.kind :as kind]))
 
+(def visualization-output-root "target/visualization-site")
+(def charts-output-root (str visualization-output-root "/charts"))
+
 (def chart-pages
   [{:id :sales-by-category
     :title "カテゴリー別売上"
     :description "商品カテゴリーごとの売上合計を比較します。"
-    :href ".clay.html"
-    :output-path "docs"
-    :home-href "index.html"}
+    :href "charts/sales-by-category/.clay.html"
+    :output-path (str charts-output-root "/sales-by-category")
+    :home-href "../../index.html"}
    {:id :product-quantity
     :title "商品別の合計販売数量"
     :description "商品ごとの販売数量と売上を確認します。"
-    :href "product_quantity_bar_chart.html/.clay.html"
-    :output-path "docs/product_quantity_bar_chart.html"
-    :home-href "../index.html"}
+    :href "charts/product-quantity/.clay.html"
+    :output-path (str charts-output-root "/product-quantity")
+    :home-href "../../index.html"}
    {:id :weekday-average
     :title "曜日別の平均販売数量"
     :description "曜日ごとの平均販売数量と合計販売数量を確認します。"
-    :href "weekday_avg_quantity_bar_chart.html/.clay.html"
-    :output-path "docs/weekday_avg_quantity_bar_chart.html"
-    :home-href "../index.html"}
+    :href "charts/weekday-average/.clay.html"
+    :output-path (str charts-output-root "/weekday-average")
+    :home-href "../../index.html"}
    {:id :quantity-histogram
     :title "販売数量の分布"
     :description "1取引あたりの販売数量の分布を確認します。"
-    :href "quantity-sold-histogram.html/.clay.html"
-    :output-path "docs/quantity-sold-histogram.html"
-    :home-href "../index.html"}
+    :href "charts/quantity-histogram/.clay.html"
+    :output-path (str charts-output-root "/quantity-histogram")
+    :home-href "../../index.html"}
    {:id :sales-amount-histogram
     :title "売上金額の分布"
     :description "1取引あたりの売上金額の分布を確認します。"
-    :href "sales-amount-histogram.html/.clay.html"
-    :output-path "docs/sales-amount-histogram.html"
-    :home-href "../index.html"}])
+    :href "charts/sales-amount-histogram/.clay.html"
+    :output-path (str charts-output-root "/sales-amount-histogram")
+    :home-href "../../index.html"}])
 
 (defn page-by-id
   [page-id]
@@ -115,9 +118,9 @@
 
 (defn render-index!
   []
-  (let [temporary-directory (io/file "docs/.index-page")
+  (let [temporary-directory (io/file visualization-output-root ".index-page")
         clay-output (io/file temporary-directory ".clay.html")
-        index-output (io/file "docs/index.html")]
+        index-output (io/file visualization-output-root "index.html")]
     (clay/make! {:single-value (index-page)
                  :base-target-path (.getPath temporary-directory)
                  :title "データ可視化"

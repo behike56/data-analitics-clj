@@ -20,4 +20,4 @@
                         {:page-id (:id page)})))
       (page/render-chart! chart page)))
   (page/render-index!)
-  (println "Open docs/index.html in a browser."))
+  (println "Open target/visualization-site/index.html in a browser."))
