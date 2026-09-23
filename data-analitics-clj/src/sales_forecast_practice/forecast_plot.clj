@@ -1,7 +1,7 @@
 (ns sales-forecast-practice.forecast-plot
-  (:require [scicloj.clay.v2.api :as clay]
-            [scicloj.kindly.v4.kind :as kind]
-            [tablecloth.api :as tc]))
+  (:require [scicloj.kindly.v4.kind :as kind]
+            [tablecloth.api :as tc]
+            [visualization-page :as page]))
 
 (defn load-sales-data
   [path]
@@ -134,16 +134,13 @@
     :title "売上金額のヒストグラム"}))
 
 (defn plot_diagram
-  [data output_path]
-  (clay/make! {:single-value data
-               :base-target-path output_path
-               :show false
-               :browse false}))
+  [data page-id]
+  (page/render-chart! data (page/page-by-id page-id)))
 
 (defn -main
   [& _args]
   (println "=== 商品別の合計販売数量の ===")
-  (plot_diagram product_quantity_bar_chart "docs/product_quantity_bar_chart.html")
-  (plot_diagram weekday_avg_quantity_bar_chart "docs/weekday_avg_quantity_bar_chart.html")
-  (plot_diagram quantity-sold-histogram "docs/quantity-sold-histogram.html")
-  (plot_diagram sales-amount-histogram "docs/sales-amount-histogram.html"))
+  (plot_diagram product_quantity_bar_chart :product-quantity)
+  (plot_diagram weekday_avg_quantity_bar_chart :weekday-average)
+  (plot_diagram quantity-sold-histogram :quantity-histogram)
+  (plot_diagram sales-amount-histogram :sales-amount-histogram))

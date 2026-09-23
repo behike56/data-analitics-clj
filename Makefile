@@ -57,7 +57,7 @@ test:
 	clojure -X:test
 
 smoke:
-	clojure -M -e "(require 'core 'plot 'statistics.core)"
+	clojure -M -e "(require 'core 'plot 'statistics.core 'visualization-site)"
 
 actionlint:
 	actionlint $(WORKFLOW_FILES)

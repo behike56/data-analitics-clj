@@ -68,3 +68,13 @@ clojure -M -m core
 ```bash
 clojure -M -m statistics.core
 ```
+
+## グラフの表示
+
+ClayとVega-Liteでトップページと各グラフページを生成します。
+
+```bash
+clojure -M:plot
+```
+
+生成後、`docs/index.html`をブラウザで開くと、グラフ一覧から各ページへ移動できます。各グラフページの「グラフ一覧へ戻る」リンクでトップページへ戻れます。

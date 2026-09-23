@@ -1,7 +1,7 @@
 (ns plot
-  (:require [scicloj.clay.v2.api :as clay]
-            [scicloj.kindly.v4.kind :as kind]
-            [tablecloth.api :as tc]))
+  (:require [scicloj.kindly.v4.kind :as kind]
+            [tablecloth.api :as tc]
+            [visualization-page :as page]))
 
 (def sales
   (-> "data/sample.csv"
@@ -42,7 +42,5 @@
 (defn -main
   [& _args]
   (println "Rendering docs/.clay.html with Clay...")
-  (clay/make! {:single-value sales-by-category-chart
-               :base-target-path "docs"
-               :show false
-               :browse false}))
+  (page/render-chart! sales-by-category-chart
+                      (page/page-by-id :sales-by-category)))

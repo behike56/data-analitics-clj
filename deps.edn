@@ -3,7 +3,7 @@
         scicloj/tablecloth {:mvn/version "8.021"}
         org.scicloj/clay {:mvn/version "2.0.16"}}
  :aliases
- {:plot {:main-opts ["-m" "plot"]}
+ {:plot {:main-opts ["-m" "visualization-site"]}
   :test {:extra-paths ["data-analitics-clj/test"]
          :extra-deps
          {io.github.cognitect-labs/test-runner
