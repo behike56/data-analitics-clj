@@ -1,6 +1,6 @@
 (ns sales-forecast-practice.forecast-plot
-  (:require [scicloj.kindly.v4.kind :as kind]
-            [tablecloth.api :as tc]
+  (:require [tablecloth.api :as tc]
+            [visualization-chart :as chart]
             [visualization-page :as page]))
 
 (defn load-sales-data
@@ -60,12 +60,9 @@
   (tc/rename-columns average_sales_volume_by_day_of_the_week {:$group-name :weekday}))
 
 (def product_quantity_bar_chart
-  (kind/vega-lite
-   {:$schema "https://vega.github.io/schema/vega-lite/v5.json"
-    :description "商品別の合計販売数量"
-    :data {:values (mapv #(update-keys % name)
-                         (tc/rows product_summary :as-maps))}
-    :mark {:type "bar" :tooltip true}
+  (chart/bar-chart
+   product_summary
+   {:description "商品別の合計販売数量"
     :encoding {:x {:field "product-name"
                    :type "nominal"
                    :sort "-y"
@@ -76,17 +73,12 @@
                :tooltip [{:field "product-name" :type "nominal" :title "商品"}
                          {:field "total-quantity" :type "quantitative" :title "合計販売数量"}
                          {:field "total-sales" :type "quantitative" :title "合計売上"}]}
-    :width 520
-    :height 320
     :title "商品別の合計販売数量"}))
 
 (def weekday_avg_quantity_bar_chart
-  (kind/vega-lite
-   {:$schema "https://vega.github.io/schema/vega-lite/v5.json"
-    :description "曜日別の平均販売数量"
-    :data {:values (mapv #(update-keys % name)
-                         (tc/rows weekday_summary :as-maps))}
-    :mark {:type "bar" :tooltip true}
+  (chart/bar-chart
+   weekday_summary
+   {:description "曜日別の平均販売数量"
     :encoding {:x {:field "weekday"
                    :type "ordinal"
                    :sort ["Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun"]
@@ -97,41 +89,19 @@
                :tooltip [{:field "weekday" :type "ordinal" :title "曜日"}
                          {:field "avg-quantity" :type "quantitative" :title "平均販売数量"}
                          {:field "total-quantity" :type "quantitative" :title "合計販売数量"}]}
-    :width 520
-    :height 320
     :title "曜日別の平均販売数量"}))
 
 (def quantity-sold-histogram
-  (kind/vega-lite
-   {:data {:values (mapv #(update-keys % name)
-                         (tc/rows all_data :as-maps))}
-    :mark {:type "bar" :tooltip true}
-    :encoding {:x {:field "quantity_sold"
-                   :type "quantitative"
-                   :bin true
-                   :title "販売数量"}
-               :y {:aggregate "count"
-                   :type "quantitative"
-                   :title "件数"}}
-    :width 520
-    :height 320
-    :title "販売数量のヒストグラム"}))
+  (chart/histogram all_data
+                   {:field "quantity_sold"
+                    :x-title "販売数量"
+                    :title "販売数量のヒストグラム"}))
 
 (def sales-amount-histogram
-  (kind/vega-lite
-   {:data {:values (mapv #(update-keys % name)
-                         (tc/rows all_data :as-maps))}
-    :mark {:type "bar" :tooltip true}
-    :encoding {:x {:field "sales_amount"
-                   :type "quantitative"
-                   :bin true
-                   :title "売上金額"}
-               :y {:aggregate "count"
-                   :type "quantitative"
-                   :title "件数"}}
-    :width 520
-    :height 320
-    :title "売上金額のヒストグラム"}))
+  (chart/histogram all_data
+                   {:field "sales_amount"
+                    :x-title "売上金額"
+                    :title "売上金額のヒストグラム"}))
 
 (defn plot_diagram
   [data page-id]

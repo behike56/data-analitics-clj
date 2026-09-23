@@ -1,6 +1,6 @@
 (ns plot
-  (:require [scicloj.kindly.v4.kind :as kind]
-            [tablecloth.api :as tc]
+  (:require [tablecloth.api :as tc]
+            [visualization-chart :as chart]
             [visualization-page :as page]))
 
 (def sales
@@ -21,11 +21,9 @@
       (tc/order-by [:total-sales] :desc)))
 
 (def sales-by-category-chart
-  (kind/vega-lite
-   {:data {:values (mapv #(update-keys % name)
-                         (tc/rows category-summary :as-maps))}
-    :mark {:type "bar" :tooltip true}
-    :encoding {:x {:field "category"
+  (chart/bar-chart
+   category-summary
+   {:encoding {:x {:field "category"
                    :type "nominal"
                    :sort "-y"
                    :title "Category"}
@@ -35,8 +33,6 @@
                :color {:field "category"
                        :type "nominal"
                        :legend nil}}
-    :width 520
-    :height 320
     :title "Sales by category"}))
 
 (defn -main

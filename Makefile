@@ -7,7 +7,7 @@ WORKFLOW_PATH := .github/workflows
 WORKFLOW_FILES := $(wildcard $(WORKFLOW_PATH)/*.yaml $(WORKFLOW_PATH)/*.yml)
 REQUIRED_TOOLS := java clojure clj-kondo cljfmt actionlint zizmor
 
-.PHONY: check check-workflows check-clojure doctor versions deps lint format-check format test smoke actionlint zizmor
+.PHONY: check check-workflows check-clojure doctor versions deps lint format-check format test smoke actionlint zizmor actions
 
 check: doctor check-workflows check-clojure
 
@@ -64,3 +64,5 @@ actionlint:
 
 zizmor:
 	zizmor --no-online-audits $(WORKFLOW_PATH)
+
+actions: actionlint zizmor

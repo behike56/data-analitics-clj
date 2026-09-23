@@ -1,0 +1,152 @@
+{
+  ".codex/hooks.json": {
+    "mtime": 1785561503.344305,
+    "seen": 1790145726.063335,
+    "ast_hash": "9d3a057105eab7b6bc7d1991a503d5fd",
+    "semantic_hash": "9d3a057105eab7b6bc7d1991a503d5fd"
+  },
+  ".codex/hooks/check-bash/check-bash.sh": {
+    "mtime": 1785561503.3447194,
+    "seen": 1790145726.063338,
+    "ast_hash": "1937e2d2e6f06294797fe48be033283d",
+    "semantic_hash": "1937e2d2e6f06294797fe48be033283d"
+  },
+  ".codex/hooks/check-bash/tests/test_check_bash.sh": {
+    "mtime": 1785561503.3449671,
+    "seen": 1790145726.063339,
+    "ast_hash": "f54b1c89dd70fbb24ecbf0e0cb934a10",
+    "semantic_hash": "f54b1c89dd70fbb24ecbf0e0cb934a10"
+  },
+  ".codex/hooks/python-quality-gate/python-quality-gate.sh": {
+    "mtime": 1785561503.3451352,
+    "seen": 1790145726.06334,
+    "ast_hash": "15e9915cd57ea734747e6c24eee6c053",
+    "semantic_hash": "15e9915cd57ea734747e6c24eee6c053"
+  },
+  ".codex/hooks/python-quality-gate/tests/test-python-quality-gate.sh": {
+    "mtime": 1785561503.3454716,
+    "seen": 1790145726.0633411,
+    "ast_hash": "0695771d4ff5b4b1760b655c64896af9",
+    "semantic_hash": "0695771d4ff5b4b1760b655c64896af9"
+  },
+  ".vscode/settings.json": {
+    "mtime": 1790141662.7959175,
+    "seen": 1790145726.0633411,
+    "ast_hash": "d1963d742bc75251d742bfd8a0ad61fe",
+    "semantic_hash": "d1963d742bc75251d742bfd8a0ad61fe"
+  },
+  ".codex/rules/README.md": {
+    "mtime": 1785561503.3456144,
+    "seen": 1790145726.063342,
+    "ast_hash": "1319f52428386a34e7ca08f24dc1f685",
+    "semantic_hash": "1319f52428386a34e7ca08f24dc1f685"
+  },
+  ".github/workflows/static_quality_gate.yaml": {
+    "mtime": 1785561503.346447,
+    "seen": 1790145726.063342,
+    "ast_hash": "b309c2c17260906341858394fbdadff0",
+    "semantic_hash": "b309c2c17260906341858394fbdadff0"
+  },
+  "AGENTS.md": {
+    "mtime": 1790141639.7948005,
+    "seen": 1790145726.063343,
+    "ast_hash": "cf0306b9e119ad26b5eb38d1ec9e6df8",
+    "semantic_hash": "cf0306b9e119ad26b5eb38d1ec9e6df8"
+  },
+  "README.md": {
+    "mtime": 1790142411.3810828,
+    "seen": 1790145726.063343,
+    "ast_hash": "de3d7da7b8dd8fb18c8b7675a3f73557",
+    "semantic_hash": "de3d7da7b8dd8fb18c8b7675a3f73557"
+  },
+  "docs/.clay.html": {
+    "mtime": 1790142628.8279507,
+    "seen": 1790145726.0633442,
+    "ast_hash": "bee110195e7c4d7e06af534e694799b2",
+    "semantic_hash": "bee110195e7c4d7e06af534e694799b2"
+  },
+  "docs/data_science_bok/01-overview.md": {
+    "mtime": 1789268650.3498385,
+    "seen": 1790145726.063345,
+    "ast_hash": "26b0ff8d2db3b805c4b63ff7bd0d9438",
+    "semantic_hash": "26b0ff8d2db3b805c4b63ff7bd0d9438"
+  },
+  "docs/data_science_bok/02-foundations.md": {
+    "mtime": 1789267766.8223403,
+    "seen": 1790145726.063345,
+    "ast_hash": "df8ae447b915d44b691c71c1b944997a",
+    "semantic_hash": "df8ae447b915d44b691c71c1b944997a"
+  },
+  "docs/data_science_bok/03-analysis-objectives.md": {
+    "mtime": 1789263824.6200762,
+    "seen": 1790145726.063345,
+    "ast_hash": "ee72f22eb94adb78c081597262ef572a",
+    "semantic_hash": "ee72f22eb94adb78c081597262ef572a"
+  },
+  "docs/data_science_bok/04-analysis-tasks-methods.md": {
+    "mtime": 1789263824.6201952,
+    "seen": 1790145726.063346,
+    "ast_hash": "7f08cabfcdd96c29111bde48bd190609",
+    "semantic_hash": "7f08cabfcdd96c29111bde48bd190609"
+  },
+  "docs/data_science_bok/05-models-algorithms.md": {
+    "mtime": 1789263824.6204295,
+    "seen": 1790145726.0633469,
+    "ast_hash": "71ae10e3b3fff54f6479afb771692204",
+    "semantic_hash": "71ae10e3b3fff54f6479afb771692204"
+  },
+  "docs/data_science_bok/06-estimation-learning.md": {
+    "mtime": 1789263824.6205502,
+    "seen": 1790145726.0633469,
+    "ast_hash": "30d0273b96b45779771a62ebaa526edc",
+    "semantic_hash": "30d0273b96b45779771a62ebaa526edc"
+  },
+  "docs/data_science_bok/07-evaluation-statistical-judgment.md": {
+    "mtime": 1789263824.6206634,
+    "seen": 1790145726.0633469,
+    "ast_hash": "7262700ed481dc705411ca6fb0cf89a0",
+    "semantic_hash": "7262700ed481dc705411ca6fb0cf89a0"
+  },
+  "docs/data_science_bok/08-preprocessing-feature-transformation.md": {
+    "mtime": 1789268650.1581714,
+    "seen": 1790145726.063348,
+    "ast_hash": "6105df97be0dc6572275e1b8dd304fd5",
+    "semantic_hash": "6105df97be0dc6572275e1b8dd304fd5"
+  },
+  "docs/data_science_bok/README.md": {
+    "mtime": 1789368354.075896,
+    "seen": 1790145726.063348,
+    "ast_hash": "85bb80f5ddadf0f1a4ab1236560bb80c",
+    "semantic_hash": "85bb80f5ddadf0f1a4ab1236560bb80c"
+  },
+  "docs/index.html": {
+    "mtime": 1790142628.9203706,
+    "seen": 1790145726.063349,
+    "ast_hash": "3a1fdf12bd218db2f09eadb89b1ce0e7",
+    "semantic_hash": "3a1fdf12bd218db2f09eadb89b1ce0e7"
+  },
+  "docs/product_quantity_bar_chart.html/.clay.html": {
+    "mtime": 1790142628.8516052,
+    "seen": 1790145726.06335,
+    "ast_hash": "ac0ffda8ddd179bb57501bccdfb23eec",
+    "semantic_hash": "ac0ffda8ddd179bb57501bccdfb23eec"
+  },
+  "docs/quantity-sold-histogram.html/.clay.html": {
+    "mtime": 1790142628.880248,
+    "seen": 1790145726.06335,
+    "ast_hash": "c763e1e614ab7c594da422e4e49a1e9d",
+    "semantic_hash": "c763e1e614ab7c594da422e4e49a1e9d"
+  },
+  "docs/sales-amount-histogram.html/.clay.html": {
+    "mtime": 1790142628.8916013,
+    "seen": 1790145726.0633512,
+    "ast_hash": "ba0214bde90f73c74efc9f986a787a82",
+    "semantic_hash": "ba0214bde90f73c74efc9f986a787a82"
+  },
+  "docs/weekday_avg_quantity_bar_chart.html/.clay.html": {
+    "mtime": 1790142628.8616488,
+    "seen": 1790145726.0633512,
+    "ast_hash": "d656d83415ea7b618181ad9d5b0877f2",
+    "semantic_hash": "d656d83415ea7b618181ad9d5b0877f2"
+  }
+}
