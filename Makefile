@@ -12,6 +12,9 @@ REQUIRED_TOOLS := java clojure clj-kondo cljfmt actionlint zizmor
 run:
 	clojure -M:plot
 
+run-s:
+	clojure -M -m statistics.core
+
 check: doctor check-workflows check-clojure
 
 check-workflows: actionlint zizmor
