@@ -6,11 +6,15 @@ CLOJURE_PATHS := data-analitics-clj/src statistics/src data-analitics-clj/test
 WORKFLOW_PATH := .github/workflows
 WORKFLOW_FILES := $(wildcard $(WORKFLOW_PATH)/*.yaml $(WORKFLOW_PATH)/*.yml)
 REQUIRED_TOOLS := java clojure clj-kondo cljfmt actionlint zizmor
+PANDOC ?= pandoc
 
-.PHONY: run check check-workflows check-clojure doctor versions deps lint format-check format test smoke actionlint zizmor actions
+.PHONY: run bok check check-workflows check-clojure doctor versions deps lint format-check format test smoke actionlint zizmor actions
 
 run:
 	clojure -M:plot
+
+bok:
+	sh scripts/bok/build.sh "$(PANDOC)"
 
 run-s:
 	clojure -M -m statistics.core

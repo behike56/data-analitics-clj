@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.75;
+}
+
+body {
+  box-sizing: border-box;
+  max-width: 55rem;
+  margin: 0 auto;
+  padding: 1.75rem clamp(1rem, 4vw, 3rem) 4rem;
+  background: Canvas;
+  color: CanvasText;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  line-height: 1.35;
+}
+
+h2 {
+  margin-top: 2em;
+}
+
+h3 {
+  margin-top: 1.5em;
+}
+
+a {
+  text-underline-offset: 0.15em;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+pre, .table-scroll, math[display="block"] {
+  overflow-x: auto;
+}
+
+pre, th {
+  background: color-mix(in srgb, CanvasText 7%, Canvas);
+}
+
+pre {
+  padding: 1rem;
+  border-radius: 0.4rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+
+pre, code {
+  font-family: ui-monospace, "Hiragino Sans", monospace;
+}
+
+table {
+  width: 100%;
+  min-width: 29rem;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid color-mix(in srgb, CanvasText 24%, Canvas);
+  padding: 0.5rem 0.7rem;
+  text-align: start;
+  vertical-align: top;
+}

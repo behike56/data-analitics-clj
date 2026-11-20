@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "foundations",
+      "chapter": "02-foundations.md",
+      "summary": "データの性質と、確率・確率分布から分析の土台をつくる。"
+    },
+    {
+      "id": "objectives",
+      "chapter": "03-analysis-objectives.md",
+      "summary": "記述・探索、関連・説明、予測、因果から、答えたい問いを定める。"
+    },
+    {
+      "id": "tasks",
+      "chapter": "04-analysis-tasks-methods.md",
+      "summary": "回帰、分類、クラスタリング、仮説検定、因果推論を問いに応じて使う。"
+    },
+    {
+      "id": "models",
+      "chapter": "05-models-algorithms.md",
+      "summary": "回帰モデル、決定木、k-means などでデータを表現し、計算する。"
+    },
+    {
+      "id": "learning",
+      "chapter": "06-estimation-learning.md",
+      "summary": "最小二乗法や最尤法で、パラメータを求める基準を定める。"
+    },
+    {
+      "id": "evaluation",
+      "chapter": "07-evaluation-statistical-judgment.md",
+      "summary": "予測性能、推定の不確実性、仮説とデータの整合性を確かめる。"
+    }
+  ],
+  "relationships": [
+    { "from": "foundations", "to": "objectives", "label": "データと確率の基礎を使う" },
+    { "from": "objectives", "to": "tasks", "label": "目的に応じて選ぶ" },
+    { "from": "tasks", "to": "models", "label": "表現・手法を選ぶ" },
+    { "from": "models", "to": "learning", "label": "未知の値をデータから求める" },
+    { "from": "learning", "to": "evaluation", "label": "目的に合う観点で確かめる" }
+  ],
+  "shared": {
+    "id": "preprocessing",
+    "chapter": "08-preprocessing-feature-transformation.md",
+    "summary": "欠損値の処理、カテゴリ変数の符号化、スケーリング、無相関化・白色化でデータの表現を整える。",
+    "targets": ["objectives", "tasks", "models", "learning", "evaluation"]
+  }
+}

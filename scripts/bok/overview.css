@@ -1,0 +1,211 @@
+.overview-map {
+  --map-surface: light-dark(#f1f5fb, #141d2d);
+  --map-card: light-dark(#fff, #1c2a40);
+  --map-ink: light-dark(#152642, #e9f1ff);
+  --map-subtle: light-dark(#43536e, #b7c7e0);
+  --map-line: light-dark(#526b91, #93abd2);
+  --map-border: light-dark(#a9bad0, #596f91);
+  --map-accent: light-dark(#214fe1, #a7bcff);
+  --map-shared: light-dark(#176653, #83d5bf);
+  --map-shared-card: light-dark(#eaf8f2, #183731);
+  margin-block: 1.75rem 2.5rem;
+  color: var(--map-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.overview-map h2 {
+  margin: 0;
+}
+
+.overview-map p {
+  margin: 0;
+}
+
+.overview-map > p {
+  margin-block: 0.35rem 1rem;
+  color: var(--map-subtle);
+}
+
+.map-viewport {
+  overflow: auto;
+  max-height: min(44rem, 75vh);
+  border: 1px solid var(--map-border);
+  border-radius: 0.85rem;
+  background: var(--map-surface);
+}
+
+.map-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 3rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 38rem;
+  padding: 1.25rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--map-line) 25%, transparent) 1px, transparent 1px) 0 0 / 1rem 1rem;
+}
+
+.map-node {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--map-border);
+  border-inline-start: 0.25rem solid var(--map-accent);
+  border-radius: 0.65rem;
+  background: var(--map-card);
+  color: var(--map-ink);
+  text-decoration: none;
+}
+
+.map-node strong, .map-node span {
+  display: block;
+}
+
+.map-node span {
+  margin-top: 0.1rem;
+  color: var(--map-subtle);
+  font-size: 0.835rem;
+  line-height: 1.6;
+}
+
+.map-node:hover strong {
+  text-decoration: underline;
+}
+
+.map-node[aria-pressed="true"] {
+  outline: 2px solid var(--map-accent);
+  outline-offset: 2px;
+}
+
+.overview-map :focus-visible {
+  outline: 2px solid var(--map-accent);
+  outline-offset: 4px;
+}
+
+.map-edge {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.5rem;
+  color: var(--map-line);
+  font-size: 0.77rem;
+  line-height: 1.25;
+}
+
+.map-edge svg {
+  grid-column: 2;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.map-edge span {
+  inline-size: max-content;
+  max-inline-size: min(8.5rem, 100%);
+  background: var(--map-surface);
+}
+
+.map-shared > p {
+  margin-block-end: 0.45rem;
+  color: var(--map-shared);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.map-shared .map-node {
+  border-color: var(--map-shared);
+  background: var(--map-shared-card);
+}
+
+.map-shared-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--map-shared);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.map-node.is-muted {
+  border-color: var(--map-border);
+  box-shadow: none;
+}
+
+.map-node.is-muted strong {
+  color: var(--map-subtle);
+}
+
+.map-edge.is-muted svg, .map-shared-lines .is-muted {
+  opacity: 0.25;
+}
+
+.map-controls, .map-zoom, .map-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map-controls, .map-detail {
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.map-controls[hidden], .map-detail[hidden] {
+  display: none;
+}
+
+.map-controls button {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--map-border);
+  border-radius: 0.45rem;
+  background: var(--map-card);
+  color: var(--map-ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.map-controls button:not(:disabled) {
+  cursor: pointer;
+}
+
+.map-controls button:disabled {
+  color: var(--map-subtle);
+  background: var(--map-surface);
+}
+
+.map-zoom output {
+  min-width: 3.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-detail {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--map-border);
+  border-radius: 0.65rem;
+  background: var(--map-surface);
+}
+
+.map-detail p, .map-relationships {
+  color: var(--map-subtle);
+  font-size: 0.875rem;
+}
+
+.map-detail a {
+  color: var(--map-accent);
+}
+
+.map-relationships {
+  margin-top: 0.65rem;
+}
+
+.map-relationships summary {
+  cursor: pointer;
+}

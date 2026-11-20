@@ -79,4 +79,18 @@ make run
 
 生成後、`target/visualization-site/index.html`をブラウザで開くと、グラフ一覧から各ページへ移動できます。各グラフページの「グラフ一覧へ戻る」リンクでトップページへ戻れます。
 
-`target/visualization-site/`は自動生成されるビルド成果物です。手書きの知識ドキュメントは`docs/data_science_bok/`で管理します。
+`target/visualization-site/`は自動生成されるビルド成果物です。
+
+## データ分析の知識体系をブラウザで読む
+
+[知識体系の Markdown](data_science_bok/README.md) から、目次と各章の HTML を生成します。この生成には [Pandoc](https://pandoc.org/installing.html) 3.11 以降が必要です。Pandoc 3.14 で動作を確認しています。
+
+```bash
+make bok
+```
+
+生成後、`target/bok-site/index.html` をブラウザで直接開いてください。章間リンクと数式はオフラインでも利用できます。Markdown の変更を反映するには、`make bok` を再実行してページを再読み込みします。
+
+目次の「全体の階層図」から知識体系マップを開けます。図のノードを選ぶと関連する項目が強調され、「章を読む」から本文に移動できます。図の説明や関係を編集する場合は [`overview-map.json`](data_science_bok/overview-map.json) を更新して再生成します。
+
+Pandoc が PATH にない場合は `make bok PANDOC=/path/to/pandoc` で実行ファイルを指定できます。生成結果は `target/bok-site/` に配置されます。
