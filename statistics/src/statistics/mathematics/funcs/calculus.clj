@@ -24,7 +24,6 @@
   (fn [x]
     (+ (f-derivative x) (g-derivative x))))
 
-
 (defn factorial
   "nの階乗"
   [n]
@@ -100,7 +99,6 @@
           r-factorial (:value (factorial r))]
       {:ok true
        :value (/ n-factorial (* n-r-factorial r-factorial))})))
-
 
 (comment
   ;; f(x) = 3x^2 + 4x - 5 の導関数 f'(x) = 6x + 4

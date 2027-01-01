@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <script src="/htmx.min.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef3f6; color: #19344a; font-family: system-ui, sans-serif; }
+    main { max-width: 70rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+    nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-bottom: 1rem; }
+    nav a { padding: .45rem 0; color: #255976; text-underline-offset: .22em; }
+    nav a[aria-current="page"] { color: #19344a; font-weight: 650; text-decoration-thickness: .14em; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.85rem); }
+    form { display: flex; gap: .75rem; align-items: center; }
+    button { padding: .55rem .9rem; border: 0; border-radius: .45rem; background: #255976; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover { background: #183f59; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 2px solid #255976; outline-offset: 3px; }
+    .htmx-indicator { display: none; }
+    .htmx-indicator.htmx-request { display: inline; }
+    #chart { overflow-x: auto; margin: 0; border: 1px solid #d5e1e8; border-radius: .65rem; background: white; }
+    #chart img { display: block; width: 100%; min-width: 45rem; height: auto; }
+    figcaption { padding: .55rem 1rem; background: #f6f9fb; color: #455e70; font-size: .875rem; }
+    .error { margin: 0; padding: 1.5rem; color: #972c31; }
+    .lens-caption { padding: .8rem 1rem; }
+    .lens-caption span { display: block; margin-top: .25rem; }
+    .table-lens { width: 100%; min-width: 43rem; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+    .table-lens th, .table-lens td { padding: 0 .75rem; text-align: left; }
+    .table-lens thead th { padding-top: .7rem; padding-bottom: .5rem; font-size: .85rem; border-bottom: 1px solid #c7dadf; }
+    .table-lens thead th:first-child { width: 7rem; }
+    .table-lens small { display: block; margin-top: .15rem; color: #455e70; font-weight: 400; }
+    .table-lens tbody th a { display: block; padding: .1rem .2rem; color: #235d68; font-size: .75rem; font-weight: 500; text-underline-offset: .16em; }
+    .table-lens tbody tr:hover { background: #f1f7f8; }
+    .table-lens tbody tr.lens-focused { background: #e3f3f2; }
+    .table-lens .lens-focused th a { font-size: .95rem; font-weight: 700; }
+    .lens-year { border-top: 1px solid #c7dadf; }
+    .lens-track { display: block; height: .35rem; background: #e8f0f2; }
+    .lens-track span { display: block; height: 100%; background: #83b3bf; }
+    .lens-focused .lens-track { height: .55rem; margin-bottom: .5rem; }
+    .lens-focused .lens-track span { background: #126a74; }
+    .lens-value { display: block; padding: .35rem 0 .2rem; font-size: .95rem; font-weight: 700; }
+    .lens-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lens-source { padding: .65rem 1rem; margin: 0; color: #455e70; font-size: .8rem; }
+    .lens-source a { color: #255976; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="グラフ">
+      {{navigation}}
+    </nav>
+    <header>
+      <h1>{{title}}</h1>
+      <form action="{{path}}" method="get" hx-get="{{fragment-path}}" hx-target="#chart"
+            hx-swap="innerHTML" hx-indicator="#chart-status" hx-disabled-elt="find button"{{reload-attributes}}>
+        <span id="chart-status" class="htmx-indicator" role="status">更新中…</span>
+        <button type="submit">{{file-type}}を再読み込み</button>
+      </form>
+    </header>
+    <figure id="chart" tabindex="0" aria-label="{{label}}" aria-live="{{live}}">
+      {{content}}
+    </figure>
+  </main>
+</body>
+</html>

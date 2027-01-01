@@ -15,6 +15,7 @@ Clojureでデータ分析を学習するためのリポジトリです。
 | actionlint | 1.7.12 | GitHub Actions Workflowのlint |
 | zizmor | 1.28.0 | GitHub Actions Workflowのセキュリティ検査 |
 | Make | OS付属バージョン | 品質チェックの一括実行 |
+| file | OS付属バージョン | 生成した画像のPNG形式を確認 |
 
 ツールは各配布元の手順でインストールし、CIのバージョンに合わせてください。Makefileからパッケージマネージャーやインストーラーは実行しません。
 
@@ -32,7 +33,7 @@ make versions
 
 ## 品質チェック
 
-GitHub Actionsと同等の品質チェックをまとめて実行します。
+ワークフローの検査、Clojureの品質チェック、練習用PNGの生成確認をまとめて実行します。
 
 ```bash
 make check
@@ -43,11 +44,23 @@ make check
 | コマンド | 実行内容 |
 | --- | --- |
 | `make check-workflows` | `actionlint`と`zizmor`を実行 |
-| `make check-clojure` | 依存関係、lint、format、テスト、namespace読み込みを検査 |
-| `make lint` | `clj-kondo`を実行 |
-| `make format-check` | `cljfmt`でformatを検査 |
+| `make check-clojure` | 依存関係、lint、format、テスト、namespace読み込み、練習用PNGの生成を確認 |
+| `make lint` | `practice/` を含むClojureコードを `clj-kondo` で検査 |
+| `make format-check` | `practice/` を含むClojureコードの整形を `cljfmt` で検査 |
 | `make test` | 単体テストを実行 |
 | `make smoke` | アプリケーションのnamespaceを読み込み |
+| `make check-practice-plot` | `make -C practice plot` を実行し、`practice/target/monthly-boxplot.png` がPNG形式であることを確認 |
+| `make check-practice-web` | `make -C practice web` を起動し、Chromiumで箱ひげ図の初期表示とHTMXによる再読み込みを確認 |
+
+Web画面のチェックをローカルで実行するには、Node.js 22を用意し、リポジトリのルートで次を実行します。
+
+```sh
+npm --prefix practice/browser-test ci --ignore-scripts
+npm --prefix practice/browser-test exec -- playwright install --only-shell chromium
+make check-practice-web
+```
+
+ブラウザテストは `127.0.0.1:18080` でサーバーを起動し、終了時に停止します。別のポートを使う場合は `PRACTICE_WEB_PORT=18081 make check-practice-web` のように指定します。
 
 formatを修正する場合は、次のコマンドを実行します。このコマンドは対象ファイルを変更します。
 

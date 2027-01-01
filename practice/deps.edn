@@ -1,0 +1,26 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        org.clojure/data.csv {:mvn/version "1.0.0"}
+        org.apache.poi/poi-ooxml {:mvn/version "5.5.1"}}
+ :aliases {:plot {:jvm-opts ["-Djava.awt.headless=true"]
+                  :main-opts ["-m" "practice.monthly-boxplot"]}
+           :heatmap {:jvm-opts ["-Djava.awt.headless=true"]
+                     :main-opts ["-m" "practice.monthly-heatmap"]}
+           :scatter {:jvm-opts ["-Djava.awt.headless=true"]
+                     :main-opts ["-m" "practice.monthly-scatter"]}
+           :histogram {:jvm-opts ["-Djava.awt.headless=true"]
+                       :main-opts ["-m" "practice.monthly-histogram"]}
+           :parallel-coordinates {:jvm-opts ["-Djava.awt.headless=true"]
+                                  :main-opts ["-m" "practice.monthly-parallel-coordinates"]}
+           :table-lens {:jvm-opts ["-Djava.awt.headless=true"]
+                        :main-opts ["-m" "practice.monthly-table-lens"]}
+           :scatter-matrix {:jvm-opts ["-Djava.awt.headless=true"]
+                            :main-opts ["-m" "practice.monthly-scatter-matrix"]}
+           :fruit-charts {:jvm-opts ["-Djava.awt.headless=true"]
+                          :main-opts ["-m" "practice.fruit-charts"]}
+           :dual-axis {:jvm-opts ["-Djava.awt.headless=true"
+                                  "-Dlog4j2.provider=org.apache.logging.log4j.simple.internal.SimpleProvider"]
+                       :main-opts ["-m" "practice.employment-dual-axis"]}
+           :web {:jvm-opts ["-Djava.awt.headless=true"
+                            "-Dlog4j2.provider=org.apache.logging.log4j.simple.internal.SimpleProvider"]
+                 :main-opts ["-m" "practice.web"]}}}
