@@ -75,3 +75,6 @@ jobs:
 
       - name: Load application namespaces
         run: make smoke
+
+      - name: Generate and check practice PNG
+        run: make check-practice-plot

@@ -15,6 +15,7 @@ Clojureでデータ分析を学習するためのリポジトリです。
 | actionlint | 1.7.12 | GitHub Actions Workflowのlint |
 | zizmor | 1.28.0 | GitHub Actions Workflowのセキュリティ検査 |
 | Make | OS付属バージョン | 品質チェックの一括実行 |
+| file | OS付属バージョン | 生成した画像のPNG形式を確認 |
 
 ツールは各配布元の手順でインストールし、CIのバージョンに合わせてください。Makefileからパッケージマネージャーやインストーラーは実行しません。
 
@@ -43,11 +44,12 @@ make check
 | コマンド | 実行内容 |
 | --- | --- |
 | `make check-workflows` | `actionlint`と`zizmor`を実行 |
-| `make check-clojure` | 依存関係、lint、format、テスト、namespace読み込みを検査 |
-| `make lint` | `clj-kondo`を実行 |
-| `make format-check` | `cljfmt`でformatを検査 |
+| `make check-clojure` | 依存関係、lint、format、テスト、namespace読み込み、練習用PNGの生成を確認 |
+| `make lint` | `practice/` を含むClojureコードを `clj-kondo` で検査 |
+| `make format-check` | `practice/` を含むClojureコードの整形を `cljfmt` で検査 |
 | `make test` | 単体テストを実行 |
 | `make smoke` | アプリケーションのnamespaceを読み込み |
+| `make check-practice-plot` | `make -C practice plot` を実行し、`practice/target/monthly-boxplot.png` がPNG形式であることを確認 |
 
 formatを修正する場合は、次のコマンドを実行します。このコマンドは対象ファイルを変更します。
 
