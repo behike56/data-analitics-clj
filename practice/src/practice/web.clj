@@ -198,7 +198,9 @@
 (defn -main [& args]
   (let [[csv-input port-arg excel-input heatmap-input scatter-input histogram-input
          parallel-input lens-input matrix-input fruit-input] args
-        port (if port-arg (parse-long port-arg) 8080)]
+        port (if-let [configured-port (or port-arg (System/getenv "PRACTICE_WEB_PORT"))]
+               (parse-long configured-port)
+               8080)]
     (when-not (and (<= (count args) 10) port (<= 0 port 65535))
       (throw (ex-info "使用方法は clojure -M:web [箱ひげ図.csv [ポート [二重軸.xlsx [ヒートマップ.csv [散布図.csv [ヒストグラム.csv [平行座標.csv [テーブルレンズ.csv [散布図行列.csv [果物6図.csv]]]]]]]]]] です。"
                       {:args args})))

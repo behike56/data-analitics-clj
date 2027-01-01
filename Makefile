@@ -8,7 +8,7 @@ WORKFLOW_FILES := $(wildcard $(WORKFLOW_PATH)/*.yaml $(WORKFLOW_PATH)/*.yml)
 REQUIRED_TOOLS := java clojure clj-kondo cljfmt actionlint zizmor file
 PANDOC ?= pandoc
 
-.PHONY: run bok check check-workflows check-clojure doctor versions deps lint format-check format test smoke check-practice-plot actionlint zizmor actions
+.PHONY: run bok check check-workflows check-clojure doctor versions deps lint format-check format test smoke check-practice-plot check-practice-web actionlint zizmor actions
 
 run:
 	clojure -M:plot
@@ -73,6 +73,9 @@ smoke:
 check-practice-plot:
 	$(MAKE) -C practice plot
 	test "$$(file -b --mime-type practice/target/monthly-boxplot.png)" = image/png
+
+check-practice-web:
+	npm --prefix practice/browser-test test
 
 actionlint:
 	actionlint $(WORKFLOW_FILES)

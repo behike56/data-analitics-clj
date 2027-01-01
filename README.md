@@ -33,7 +33,7 @@ make versions
 
 ## 品質チェック
 
-GitHub Actionsと同等の品質チェックをまとめて実行します。
+ワークフローの検査、Clojureの品質チェック、練習用PNGの生成確認をまとめて実行します。
 
 ```bash
 make check
@@ -50,6 +50,17 @@ make check
 | `make test` | 単体テストを実行 |
 | `make smoke` | アプリケーションのnamespaceを読み込み |
 | `make check-practice-plot` | `make -C practice plot` を実行し、`practice/target/monthly-boxplot.png` がPNG形式であることを確認 |
+| `make check-practice-web` | `make -C practice web` を起動し、Chromiumで箱ひげ図の初期表示とHTMXによる再読み込みを確認 |
+
+Web画面のチェックをローカルで実行するには、Node.js 22を用意し、リポジトリのルートで次を実行します。
+
+```sh
+npm --prefix practice/browser-test ci --ignore-scripts
+npm --prefix practice/browser-test exec -- playwright install --only-shell chromium
+make check-practice-web
+```
+
+ブラウザテストは `127.0.0.1:18080` でサーバーを起動し、終了時に停止します。別のポートを使う場合は `PRACTICE_WEB_PORT=18081 make check-practice-web` のように指定します。
 
 formatを修正する場合は、次のコマンドを実行します。このコマンドは対象ファイルを変更します。
 

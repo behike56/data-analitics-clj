@@ -78,3 +78,18 @@ jobs:
 
       - name: Generate and check practice PNG
         run: make check-practice-plot
+
+      - name: Set up Node.js for the browser test
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Install Playwright and headless Chromium
+        working-directory: practice/browser-test
+        run: |
+          npm ci --ignore-scripts
+          npm exec -- playwright install --with-deps --only-shell chromium
+
+      - name: Check practice boxplot in the browser
+        run: make check-practice-web
